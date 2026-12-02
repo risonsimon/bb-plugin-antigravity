@@ -46,7 +46,7 @@ export default async function plugin(bb: BbPluginApi) {
     maintenance: { health: true, usage: true, installation: false },
     capabilities: {
       supportsServiceTier: false,
-      supportsNativeUserQuestion: false,
+      supportsNativeUserQuestion: true,
       supportsManualCompaction: false,
       supportsThreadArchive: false,
       supportsThreadRename: false,
