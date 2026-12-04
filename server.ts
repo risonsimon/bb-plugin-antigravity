@@ -54,7 +54,7 @@ export default async function plugin(bb: BbPluginApi) {
       supportsManualCompaction: true,
       supportsThreadArchive: false,
       supportsThreadRename: false,
-      fork: "none",
+      fork: "tip",
       permissionModes: ["accept-edits", "full"],
       reasoningLevels: ["low", "medium", "high", "xhigh"],
     },
