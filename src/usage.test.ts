@@ -48,6 +48,8 @@ test("quota buckets become usage windows", () => {
 test("a sign-in failure is unauthenticated, not an error", () => {
   const report = parseUsageReport(JSON.stringify({ status: "ERROR", response: "You are not logged into Antigravity." }));
   assert.deepEqual(report, { status: "unauthenticated" });
+  const cliErrorReport = parseUsageReport(JSON.stringify({ status: "ERROR", error: "authentication failed or timed out" }));
+  assert.deepEqual(cliErrorReport, { status: "unauthenticated" });
 });
 
 test("unparseable and non-auth errors", () => {
@@ -56,5 +58,9 @@ test("unparseable and non-auth errors", () => {
   assert.deepEqual(
     parseUsageReport(JSON.stringify({ status: "ERROR", response: "Usage is not available with a Gemini API key." })),
     { status: "error", message: "Usage is not available with a Gemini API key." },
+  );
+  assert.deepEqual(
+    parseUsageReport(JSON.stringify({ status: "ERROR", error: "/usage failed: Temporary failure in name resolution" })),
+    { status: "error", message: "/usage failed: Temporary failure in name resolution" },
   );
 });

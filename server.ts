@@ -6,14 +6,13 @@ import { registerUsageSource } from "./src/usage-source";
 
 const SKILL_ROOTS = {
   user: [
-    { path: ".gemini/config/skills", recursive: true },
-    { path: ".gemini/skills", recursive: true },
-    { path: ".gemini/antigravity-cli/skills", recursive: true },
-    { path: ".agents/skills", recursive: true },
+    { path: ".gemini/config/skills" },
+    { path: ".gemini/skills" },
+    { path: ".agents/skills" },
   ],
   project: [
-    { path: ".gemini/skills", recursive: true, ancestors: true },
-    { path: ".agents/skills", recursive: true, ancestors: true },
+    { path: ".agents/skills", ancestors: true },
+    { path: ".agent/skills", ancestors: true },
   ],
 };
 
@@ -24,14 +23,19 @@ export default async function plugin(bb: BbPluginApi) {
     family: "acp",
     icon: "./icons/antigravity.svg",
     strings: {
-      signInHint: "Run `agy` on the machine to sign in to Antigravity.",
-      expiredHint: "Your Antigravity sign-in expired. Run `agy` on the machine, then reload.",
-      installUrl: "https://antigravity.google/docs/getting-started",
+      signInHint: "Run `agy acp --login` on the machine to sign in.",
+      expiredHint: "Your Antigravity session expired. Run `agy acp --login`, then reload.",
+      installUrl: "https://antigravity.google/docs/cli",
     },
+    serviceTiers: [
+      { id: "default", label: "Default" },
+      { id: "fast", label: "Fast" },
+    ],
     experimental_visibility: "installed",
     experimental_nativeSkillRoots: SKILL_ROOTS,
+    experimental_resolvesNativeRoots: true,
     experimental_bridgeOptions: {
-      acpDialect: "antigravity",
+      acpDialect: "antigravity-plugin",
       acpLaunchSpec: {
         displayName: "Antigravity",
         command: "agy",
@@ -45,14 +49,14 @@ export default async function plugin(bb: BbPluginApi) {
     models: { scope: "host" },
     maintenance: { health: true, usage: true, installation: false },
     capabilities: {
-      supportsServiceTier: false,
+      supportsServiceTier: true,
       supportsNativeUserQuestion: true,
-      supportsManualCompaction: false,
+      supportsManualCompaction: true,
       supportsThreadArchive: false,
       supportsThreadRename: false,
       fork: "none",
       permissionModes: ["accept-edits", "full"],
-      reasoningLevels: ["low", "medium", "high", "xhigh", "max"],
+      reasoningLevels: ["low", "medium", "high", "xhigh"],
     },
     composerActions: [],
   });

@@ -45,7 +45,7 @@ const WINDOW_LABELS: Record<string, string> = {
 };
 
 const SIGN_IN_PATTERN =
-  /not (?:signed|logged) in|sign[ -]?in|log[ -]?in|unauthenticated|unauthori[sz]ed|oauth|credentials?/iu;
+  /not (?:signed|logged) in|sign[ -]?in|log[ -]?in|unauthenticated|authentication\b|unauthori[sz]ed|oauth|credentials?/iu;
 
 function groupLabel(name: string): string {
   // "Gemini Models" -> "Gemini", "Claude and GPT models" -> "Claude & GPT".
@@ -94,11 +94,18 @@ export function parseUsageReport(stdout: string): UsageReport {
   const record = report as {
     status?: unknown;
     response?: unknown;
+    error?: unknown;
     command?: { name?: unknown; data?: { groups?: unknown } };
   };
   const groups = record.command?.data?.groups;
   if (record.status !== "SUCCESS" || !Array.isArray(groups)) {
-    const text = typeof record.response === "string" ? record.response.trim() : "";
+    const text = (
+      typeof record.error === "string" && record.error.trim().length > 0
+        ? record.error
+        : typeof record.response === "string"
+          ? record.response
+          : ""
+    ).trim();
     if (SIGN_IN_PATTERN.test(text)) return { status: "unauthenticated" };
     const detail = cleanDetail(text);
     return {
