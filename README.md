@@ -1,5 +1,10 @@
 # bb-plugin-antigravity
 
+> [!WARNING]
+> **Deprecated:** As of [bb 0.52.0](https://github.com/get-bb/bb/releases/tag/desktop-v0.52.0), Google Antigravity (`agy acp`) is built directly into bb as `acp-antigravity` — including Provider Usage quota, thread forking, manual compaction, native/plugin skill roots, and system prompt delivery.
+>
+> You no longer need this plugin. Uninstall it and use bb's built-in **Antigravity** provider instead. (Note: existing threads created with this plugin's `antigravity` provider ID remain readable in history, or require keeping the plugin enabled to continue them.)
+
 Google Antigravity agent provider and usage plugin for [bb](https://getbb.app).
 
 - Adds Google Antigravity as a bb agent provider over ACP (`agy acp`), with all Antigravity models in bb's model picker.

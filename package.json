@@ -7,8 +7,8 @@
     "bbPluginSdk": ">=0.6.157"
   },
   "bb": {
-    "name": "Antigravity",
-    "description": "Run Google Antigravity threads over ACP and show its quota in Usage.",
+    "name": "Antigravity [Deprecated]",
+    "description": "Deprecated: Google Antigravity is now built into bb 0.52.0+ as acp-antigravity.",
     "branding": {
       "icon": "./icons/antigravity.svg"
     },
@@ -28,7 +28,7 @@
     "hono": "^4.11.9",
     "typescript": "^5.7.0"
   },
-  "description": "Run Google Antigravity (agy acp) in bb, with its quota on the Usage screen.",
+  "description": "Deprecated: Google Antigravity (agy acp) and its quota are now built into bb 0.52.0+.",
   "scripts": {
     "build": "bb plugin build",
     "typecheck": "tsc --noEmit",
